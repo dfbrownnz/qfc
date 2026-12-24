@@ -1,0 +1,111 @@
+{
+  "columns": {
+    "right": 115,
+    "of": 118,
+    "rate": 0.9746
+  },
+  "tables": {
+    "right": 8,
+    "of": 8,
+    "rate": 1.0
+  },
+  "top_1": {
+    "right": 93,
+    "of": 93,
+    "rate": 1.0
+  },
+  "top_3": {
+    "right": 93,
+    "of": 93,
+    "rate": 1.0
+  },
+  "no_match": {
+    "right": 22,
+    "of": 25,
+    "rate": 0.88
+  },
+  "by_difficulty": {
+    "easy": {
+      "right": 29,
+      "of": 30,
+      "rate": 0.9667
+    },
+    "medium": {
+      "right": 56,
+      "of": 58,
+      "rate": 0.9655
+    },
+    "hard": {
+      "right": 30,
+      "of": 30,
+      "rate": 1.0
+    }
+  },
+  "auto_approve": {
+    "right": 30,
+    "of": 30,
+    "rate": 1.0
+  },
+  "auto_approve_at": 0.8,
+  "lowest_safe_threshold": 0.0,
+  "auto_approve_on_unseen_tables": {
+    "right": 30,
+    "of": 30,
+    "rate": 1.0
+  },
+  "transform_kind": {
+    "right": 91,
+    "of": 93,
+    "rate": 0.9785
+  },
+  "second_fields": {
+    "in_answer_key": [
+      "A1.7.2",
+      "CO.12",
+      "CO.3",
+      "CO.9",
+      "CP.3"
+    ],
+    "found": [
+      "A1.7.2",
+      "CO.12",
+      "CO.3",
+      "CO.9",
+      "CP.3"
+    ],
+    "found_but_listed_as_derivable_gaps": [],
+    "wrong": []
+  },
+  "always_required_fields_with_a_proposal": {
+    "right": 72,
+    "of": 81,
+    "rate": 0.8889
+  },
+  "always_required_fields_in_answer_key": 72,
+  "mistakes": [
+    {
+      "table": "CLM_AGRMT",
+      "column": "NEGOTIATOR_ID",
+      "difficulty": "easy",
+      "expected": [],
+      "got": "A3.15",
+      "confidence": 0.3865
+    },
+    {
+      "table": "RDM_CPTY",
+      "column": "SHORT_NM",
+      "difficulty": "medium",
+      "expected": [],
+      "got": "CP.9",
+      "confidence": 0.4158
+    },
+    {
+      "table": "RDM_CPTY",
+      "column": "TAX_ID",
+      "difficulty": "medium",
+      "expected": [],
+      "got": "CP.8.1",
+      "confidence": 0.5567
+    }
+  ]
+}

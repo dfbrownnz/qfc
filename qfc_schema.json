@@ -1,0 +1,425 @@
+{
+  "standard": "FDIC 12 CFR Part 371 - Recordkeeping Requirements for Qualified Financial Contracts (Appendix B)",
+  "schema_draft": "https://json-schema.org/draft/2020-12/schema",
+  "tables": {
+    "A1": {
+      "table_name": "Position-Level Data",
+      "file_prefix": "A1",
+      "field_metadata": [
+        { "field_id": "A1.1", "name": "As of date", "sql_type": "Date", "format": "YYYY-MM-DD", "required": "Always", "pk": true, "fk": null, "description": "Data extraction date." },
+        { "field_id": "A1.2", "name": "Records entity identifier", "sql_type": "Varchar(50)", "format": "LEI (20 alphanumeric)", "required": "Always", "pk": true, "fk": "CO.2", "description": "LEI of the records entity." },
+        { "field_id": "A1.3", "name": "Position identifier", "sql_type": "Varchar(100)", "format": "Alphanumeric", "required": "Always", "pk": true, "fk": null, "description": "Unique internal position/trade identifier." },
+        { "field_id": "A1.4", "name": "Counterparty identifier", "sql_type": "Varchar(50)", "format": "LEI or internal ID", "required": "Always", "pk": false, "fk": "CP.2", "description": "Identifier of the QFC counterparty." },
+        { "field_id": "A1.5", "name": "Internal booking location identifier", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Always", "pk": false, "fk": "BL.1", "description": "Internal desk, branch, or booking location code." },
+        { "field_id": "A1.6", "name": "Unique product identifier", "sql_type": "Varchar(50)", "format": "UPI / ISDA Taxonomy", "required": "Conditional", "pk": false, "fk": null, "description": "Standardized product taxonomy or UPI if available." },
+        { "field_id": "A1.7", "name": "Product classification", "sql_type": "Varchar(50)", "format": "Enum/Text", "required": "Always", "pk": false, "fk": null, "description": "Asset class and instrument type (e.g., Interest Rate Swap, FX Forward, Repo)." },
+        { "field_id": "A1.7.1", "name": "Product description", "sql_type": "Varchar(200)", "format": "Text", "required": "Always", "pk": false, "fk": null, "description": "Detailed plain-text description of the QFC product." },
+        { "field_id": "A1.7.2", "name": "QFC type", "sql_type": "Varchar(20)", "format": "Enum", "required": "Always", "pk": false, "fk": null, "description": "Statutory QFC category: Securities Contract, Commodity Contract, Forward Contract, Repurchase Agreement, Swap Agreement, or Master Agreement." },
+        { "field_id": "A1.8", "name": "Trade date", "sql_type": "Date", "format": "YYYY-MM-DD", "required": "Always", "pk": false, "fk": null, "description": "Date the position was executed." },
+        { "field_id": "A1.9", "name": "Termination date", "sql_type": "Date", "format": "YYYY-MM-DD", "required": "Conditional", "pk": false, "fk": null, "description": "Scheduled maturity or termination date (if applicable)." },
+        { "field_id": "A1.10", "name": "Next call, put, or cancellation date", "sql_type": "Date", "format": "YYYY-MM-DD", "required": "Conditional", "pk": false, "fk": null, "description": "Earliest optional termination/exercise date." },
+        { "field_id": "A1.11", "name": "Next payment date", "sql_type": "Date", "format": "YYYY-MM-DD", "required": "Conditional", "pk": false, "fk": null, "description": "Next scheduled cash flow or settlement date." },
+        { "field_id": "A1.12", "name": "Current market value in U.S. dollars", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Mark-to-market value in USD as of A1.1." },
+        { "field_id": "A1.13", "name": "Notional or principal amount", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Conditional", "pk": false, "fk": null, "description": "Notional amount in original currency." },
+        { "field_id": "A1.14", "name": "Notional or principal currency", "sql_type": "Char(3)", "format": "ISO 4217", "required": "Conditional", "pk": false, "fk": null, "description": "3-letter ISO currency code for A1.13." },
+        { "field_id": "A1.15", "name": "Covered by third-party credit enhancement (records entity benefit)", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Whether records entity benefits from a guarantee/LOC." },
+        { "field_id": "A1.15.1", "name": "Third-party credit enhancement provider (records entity benefit)", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Conditional (A1.15='Y')", "pk": false, "fk": "CP.2", "description": "Identifier of guarantor/provider." },
+        { "field_id": "A1.15.2", "name": "Third-party credit enhancement agreement ID (records entity benefit)", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Conditional (A1.15='Y')", "pk": false, "fk": "A3.3", "description": "Agreement ID for credit enhancement." },
+        { "field_id": "A1.16", "name": "Covered by third-party credit enhancement (counterparty benefit)", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Whether counterparty benefits from a third-party guarantee/LOC." },
+        { "field_id": "A1.16.1", "name": "Third-party credit enhancement provider (counterparty benefit)", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Conditional (A1.16='Y')", "pk": false, "fk": "CP.2", "description": "Identifier of guarantor/provider." },
+        { "field_id": "A1.16.2", "name": "Third-party credit enhancement agreement ID (counterparty benefit)", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Conditional (A1.16='Y')", "pk": false, "fk": "A3.3", "description": "Agreement ID for credit enhancement." },
+        { "field_id": "A1.17", "name": "Related position of records entity", "sql_type": "Varchar(100)", "format": "Alphanumeric", "required": "Conditional", "pk": false, "fk": "A1.3", "description": "Linked hedge, back-to-back, or multi-leg position ID." },
+        { "field_id": "A1.18", "name": "Reference number for any related loan", "sql_type": "Varchar(100)", "format": "Alphanumeric", "required": "Conditional", "pk": false, "fk": null, "description": "Loan ID if QFC hedges or relates to a loan." },
+        { "field_id": "A1.19", "name": "Identifier of the netting agreement", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Conditional", "pk": false, "fk": "A3.3", "description": "Governing master/netting agreement ID." },
+        { "field_id": "A1.20", "name": "Fair value asset classification under GAAP", "sql_type": "Char(1)", "format": "1, 2, or 3", "required": "Always", "pk": false, "fk": null, "description": "ASC 820 Fair Value hierarchy level (1, 2, or 3)." },
+        { "field_id": "A1.21", "name": "Functional currency", "sql_type": "Char(3)", "format": "ISO 4217", "required": "Always", "pk": false, "fk": null, "description": "Functional currency of the booking unit." },
+        { "field_id": "A1.22", "name": "Current market value in functional currency", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Mark-to-market value in A1.21 currency." },
+        { "field_id": "A1.23", "name": "Notional or principal amount in U.S. dollars", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Conditional", "pk": false, "fk": null, "description": "Notional amount converted to USD." },
+        { "field_id": "A1.24", "name": "Covered by cross-affiliate netting", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Whether position is subject to cross-affiliate netting." }
+      ],
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://fdic.gov/schemas/12-cfr-part-371/appendix-b/table-a1.json",
+        "title": "FDIC 12 CFR Part 371 Appendix B - Table A-1 (Position-Level Data)",
+        "type": "object",
+        "required": ["A1.1", "A1.2", "A1.3", "A1.4", "A1.5", "A1.7", "A1.7.1", "A1.7.2", "A1.8", "A1.12", "A1.15", "A1.16", "A1.20", "A1.21", "A1.22", "A1.24"],
+        "properties": {
+          "A1.1": { "type": "string", "format": "date" },
+          "A1.2": { "type": "string", "pattern": "^[A-Z0-9]{20}$" },
+          "A1.3": { "type": "string", "maxLength": 100 },
+          "A1.4": { "type": "string", "maxLength": 50 },
+          "A1.5": { "type": "string", "maxLength": 50 },
+          "A1.6": { "type": ["string", "null"], "maxLength": 50 },
+          "A1.7": { "type": "string", "maxLength": 50 },
+          "A1.7.1": { "type": "string", "maxLength": 200 },
+          "A1.7.2": { "type": "string", "enum": ["Securities Contract", "Commodity Contract", "Forward Contract", "Repurchase Agreement", "Swap Agreement", "Master Agreement"] },
+          "A1.8": { "type": "string", "format": "date" },
+          "A1.9": { "type": ["string", "null"], "format": "date" },
+          "A1.10": { "type": ["string", "null"], "format": "date" },
+          "A1.11": { "type": ["string", "null"], "format": "date" },
+          "A1.12": { "type": "number" },
+          "A1.13": { "type": ["number", "null"] },
+          "A1.14": { "type": ["string", "null"], "pattern": "^[A-Z]{3}$" },
+          "A1.15": { "type": "string", "enum": ["Y", "N"] },
+          "A1.15.1": { "type": ["string", "null"], "maxLength": 50 },
+          "A1.15.2": { "type": ["string", "null"], "maxLength": 50 },
+          "A1.16": { "type": "string", "enum": ["Y", "N"] },
+          "A1.16.1": { "type": ["string", "null"], "maxLength": 50 },
+          "A1.16.2": { "type": ["string", "null"], "maxLength": 50 },
+          "A1.17": { "type": ["string", "null"], "maxLength": 100 },
+          "A1.18": { "type": ["string", "null"], "maxLength": 100 },
+          "A1.19": { "type": ["string", "null"], "maxLength": 50 },
+          "A1.20": { "type": "string", "enum": ["1", "2", "3"] },
+          "A1.21": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "A1.22": { "type": "number" },
+          "A1.23": { "type": ["number", "null"] },
+          "A1.24": { "type": "string", "enum": ["Y", "N"] }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "A1.15": { "const": "Y" } } },
+            "then": { "required": ["A1.15.1", "A1.15.2"] }
+          },
+          {
+            "if": { "properties": { "A1.16": { "const": "Y" } } },
+            "then": { "required": ["A1.16.1", "A1.16.2"] }
+          }
+        ]
+      }
+    },
+    "A2": {
+      "table_name": "Counterparty Netting Set Data",
+      "file_prefix": "A2",
+      "field_metadata": [
+        { "field_id": "A2.1", "name": "As of date", "sql_type": "Date", "format": "YYYY-MM-DD", "required": "Always", "pk": true, "fk": null, "description": "Data extraction date." },
+        { "field_id": "A2.2", "name": "Records entity identifier", "sql_type": "Varchar(50)", "format": "LEI (20 alphanumeric)", "required": "Always", "pk": true, "fk": "CO.2", "description": "LEI of the records entity." },
+        { "field_id": "A2.3", "name": "Netting agreement counterparty identifier", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Always", "pk": true, "fk": "CP.2", "description": "Counterparty identifier for the netting set." },
+        { "field_id": "A2.4", "name": "Netting agreement identifier", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Always", "pk": true, "fk": "A3.3", "description": "Identifier of the master netting agreement." },
+        { "field_id": "A2.4.1", "name": "Underlying master agreement identifier", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Conditional", "pk": false, "fk": "A3.3", "description": "Parent master agreement ID if A2.4 is a sub-agreement." },
+        { "field_id": "A2.5", "name": "Covered by third-party credit enhancement (records entity benefit)", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Whether netting set has third-party support benefiting records entity." },
+        { "field_id": "A2.5.1", "name": "Third-party credit enhancement provider (records entity benefit)", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Conditional (A2.5='Y')", "pk": false, "fk": "CP.2", "description": "Provider identifier." },
+        { "field_id": "A2.5.2", "name": "Third-party credit enhancement agreement ID (records entity benefit)", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Conditional (A2.5='Y')", "pk": false, "fk": "A3.3", "description": "Credit enhancement agreement ID." },
+        { "field_id": "A2.5.3", "name": "Covered by third-party credit enhancement (counterparty benefit)", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Whether netting set has third-party support benefiting counterparty." },
+        { "field_id": "A2.5.4", "name": "Third-party credit enhancement provider (counterparty benefit)", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Conditional (A2.5.3='Y')", "pk": false, "fk": "CP.2", "description": "Provider identifier." },
+        { "field_id": "A2.5.5", "name": "Third-party credit enhancement agreement ID (counterparty benefit)", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Conditional (A2.5.3='Y')", "pk": false, "fk": "A3.3", "description": "Credit enhancement agreement ID." },
+        { "field_id": "A2.6", "name": "Aggregate current market value in U.S. dollars", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Net MTM in USD (must equal A2.7 + A2.8)." },
+        { "field_id": "A2.7", "name": "Current market value in U.S. dollars of all positive positions", "sql_type": "Num(25,5)", "format": "Decimal (>=0)", "required": "Always", "pk": false, "fk": null, "description": "Gross positive MTM in USD." },
+        { "field_id": "A2.8", "name": "Current market value in U.S. dollars of all negative positions", "sql_type": "Num(25,5)", "format": "Decimal (<=0)", "required": "Always", "pk": false, "fk": null, "description": "Gross negative MTM in USD." },
+        { "field_id": "A2.9", "name": "Current market value in U.S. dollars of all collateral posted by records entity", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Total USD value of collateral posted (reconciles to Table A-4)." },
+        { "field_id": "A2.10", "name": "Current market value in U.S. dollars of all collateral posted by counterparty", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Total USD value of collateral received (reconciles to Table A-4)." },
+        { "field_id": "A2.11", "name": "Current market value in U.S. dollars of all collateral posted by records entity subject to rehypothecation", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Rehypothecable portion of A2.9." },
+        { "field_id": "A2.12", "name": "Current market value in U.S. dollars of all collateral posted by counterparty subject to rehypothecation", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Rehypothecable portion of A2.10." },
+        { "field_id": "A2.13", "name": "Net current market value of all collateral posted by records entity (after haircuts)", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Haircut-adjusted posted collateral in USD." },
+        { "field_id": "A2.14", "name": "Net current market value of all collateral posted by counterparty (after haircuts)", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Haircut-adjusted received collateral in USD." },
+        { "field_id": "A2.15", "name": "Safekeeping agent identifier for records entity", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Conditional", "pk": false, "fk": "SA.1", "description": "Custodian holding collateral posted by records entity." },
+        { "field_id": "A2.16", "name": "Safekeeping agent identifier for counterparty", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Conditional", "pk": false, "fk": "SA.1", "description": "Custodian holding collateral posted by counterparty." }
+      ],
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://fdic.gov/schemas/12-cfr-part-371/appendix-b/table-a2.json",
+        "title": "FDIC 12 CFR Part 371 Appendix B - Table A-2 (Counterparty Netting Set Data)",
+        "type": "object",
+        "required": ["A2.1", "A2.2", "A2.3", "A2.4", "A2.5", "A2.5.3", "A2.6", "A2.7", "A2.8", "A2.9", "A2.10", "A2.11", "A2.12", "A2.13", "A2.14"],
+        "properties": {
+          "A2.1": { "type": "string", "format": "date" },
+          "A2.2": { "type": "string", "pattern": "^[A-Z0-9]{20}$" },
+          "A2.3": { "type": "string", "maxLength": 50 },
+          "A2.4": { "type": "string", "maxLength": 50 },
+          "A2.4.1": { "type": ["string", "null"], "maxLength": 50 },
+          "A2.5": { "type": "string", "enum": ["Y", "N"] },
+          "A2.5.1": { "type": ["string", "null"], "maxLength": 50 },
+          "A2.5.2": { "type": ["string", "null"], "maxLength": 50 },
+          "A2.5.3": { "type": "string", "enum": ["Y", "N"] },
+          "A2.5.4": { "type": ["string", "null"], "maxLength": 50 },
+          "A2.5.5": { "type": ["string", "null"], "maxLength": 50 },
+          "A2.6": { "type": "number" },
+          "A2.7": { "type": "number", "minimum": 0 },
+          "A2.8": { "type": "number", "maximum": 0 },
+          "A2.9": { "type": "number" },
+          "A2.10": { "type": "number" },
+          "A2.11": { "type": "number" },
+          "A2.12": { "type": "number" },
+          "A2.13": { "type": "number" },
+          "A2.14": { "type": "number" },
+          "A2.15": { "type": ["string", "null"], "maxLength": 50 },
+          "A2.16": { "type": ["string", "null"], "maxLength": 50 }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "A2.5": { "const": "Y" } } },
+            "then": { "required": ["A2.5.1", "A2.5.2"] }
+          },
+          {
+            "if": { "properties": { "A2.5.3": { "const": "Y" } } },
+            "then": { "required": ["A2.5.4", "A2.5.5"] }
+          }
+        ]
+      }
+    },
+    "A3": {
+      "table_name": "Legal Agreements",
+      "file_prefix": "A3",
+      "field_metadata": [
+        { "field_id": "A3.1", "name": "As of date", "sql_type": "Date", "format": "YYYY-MM-DD", "required": "Always", "pk": true, "fk": null, "description": "Data extraction date." },
+        { "field_id": "A3.2", "name": "Records entity identifier", "sql_type": "Varchar(50)", "format": "LEI (20 alphanumeric)", "required": "Always", "pk": true, "fk": "CO.2", "description": "LEI of the records entity." },
+        { "field_id": "A3.3", "name": "Agreement identifier", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Always", "pk": true, "fk": null, "description": "Unique identifier for the master agreement, CSA, or credit support document." },
+        { "field_id": "A3.4", "name": "Name of agreement or governing document", "sql_type": "Varchar(200)", "format": "Text", "required": "Always", "pk": false, "fk": null, "description": "Formal title (e.g., 2002 ISDA Master Agreement)." },
+        { "field_id": "A3.5", "name": "Agreement date", "sql_type": "Date", "format": "YYYY-MM-DD", "required": "Always", "pk": false, "fk": null, "description": "Execution date of the agreement." },
+        { "field_id": "A3.6", "name": "Agreement counterparty identifier", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Always", "pk": false, "fk": "CP.2", "description": "Counterparty to the legal agreement." },
+        { "field_id": "A3.6.1", "name": "Underlying master agreement identifier", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Conditional", "pk": false, "fk": "A3.3", "description": "Parent agreement ID if this record is a CSA, schedule, or amendment." },
+        { "field_id": "A3.7", "name": "Agreement governing law", "sql_type": "Varchar(50)", "format": "Jurisdiction code", "required": "Always", "pk": false, "fk": null, "description": "Governing law jurisdiction (e.g., US-NY, GB-ENG)." },
+        { "field_id": "A3.8", "name": "Cross-default provisions", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Indicates whether agreement includes cross-default clauses." },
+        { "field_id": "A3.9", "name": "Identity of cross-default entities", "sql_type": "Varchar(500)", "format": "Comma-separated IDs", "required": "Conditional (A3.8='Y')", "pk": false, "fk": null, "description": "Specified entities/affiliates triggering cross-default." },
+        { "field_id": "A3.10", "name": "Covered by third-party credit enhancement (records entity benefit)", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Credit enhancement flag for records entity." },
+        { "field_id": "A3.11", "name": "Third-party credit enhancement provider (records entity benefit)", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Conditional (A3.10='Y')", "pk": false, "fk": "CP.2", "description": "Guarantor/provider identifier." },
+        { "field_id": "A3.12", "name": "Associated third-party credit enhancement agreement ID (records entity benefit)", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Conditional (A3.10='Y')", "pk": false, "fk": "A3.3", "description": "Credit enhancement agreement ID." },
+        { "field_id": "A3.13", "name": "Covered by third-party credit enhancement (counterparty benefit)", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Credit enhancement flag for counterparty." },
+        { "field_id": "A3.14", "name": "Third-party credit enhancement provider (counterparty benefit)", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Conditional (A3.13='Y')", "pk": false, "fk": "CP.2", "description": "Guarantor/provider identifier." },
+        { "field_id": "A3.15", "name": "Associated third-party credit enhancement agreement ID (counterparty benefit)", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Conditional (A3.13='Y')", "pk": false, "fk": "A3.3", "description": "Credit enhancement agreement ID." },
+        { "field_id": "A3.16", "name": "Counterparty contact information: name", "sql_type": "Varchar(200)", "format": "Text", "required": "Always", "pk": false, "fk": null, "description": "Notice contact name/department from agreement notice section." },
+        { "field_id": "A3.17", "name": "Counterparty contact information: address", "sql_type": "Varchar(500)", "format": "Text", "required": "Always", "pk": false, "fk": null, "description": "Legal notice mailing address." },
+        { "field_id": "A3.18", "name": "Counterparty contact information: phone", "sql_type": "Varchar(50)", "format": "Phone string", "required": "Conditional", "pk": false, "fk": null, "description": "Legal notice telephone number." },
+        { "field_id": "A3.19", "name": "Counterparty contact information: email", "sql_type": "Varchar(254)", "format": "Email", "required": "Conditional", "pk": false, "fk": null, "description": "Legal notice email address." }
+      ],
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://fdic.gov/schemas/12-cfr-part-371/appendix-b/table-a3.json",
+        "title": "FDIC 12 CFR Part 371 Appendix B - Table A-3 (Legal Agreements)",
+        "type": "object",
+        "required": ["A3.1", "A3.2", "A3.3", "A3.4", "A3.5", "A3.6", "A3.7", "A3.8", "A3.10", "A3.13", "A3.16", "A3.17"],
+        "properties": {
+          "A3.1": { "type": "string", "format": "date" },
+          "A3.2": { "type": "string", "pattern": "^[A-Z0-9]{20}$" },
+          "A3.3": { "type": "string", "maxLength": 50 },
+          "A3.4": { "type": "string", "maxLength": 200 },
+          "A3.5": { "type": "string", "format": "date" },
+          "A3.6": { "type": "string", "maxLength": 50 },
+          "A3.6.1": { "type": ["string", "null"], "maxLength": 50 },
+          "A3.7": { "type": "string", "maxLength": 50 },
+          "A3.8": { "type": "string", "enum": ["Y", "N"] },
+          "A3.9": { "type": ["string", "null"], "maxLength": 500 },
+          "A3.10": { "type": "string", "enum": ["Y", "N"] },
+          "A3.11": { "type": ["string", "null"], "maxLength": 50 },
+          "A3.12": { "type": ["string", "null"], "maxLength": 50 },
+          "A3.13": { "type": "string", "enum": ["Y", "N"] },
+          "A3.14": { "type": ["string", "null"], "maxLength": 50 },
+          "A3.15": { "type": ["string", "null"], "maxLength": 50 },
+          "A3.16": { "type": "string", "maxLength": 200 },
+          "A3.17": { "type": "string", "maxLength": 500 },
+          "A3.18": { "type": ["string", "null"], "maxLength": 50 },
+          "A3.19": { "type": ["string", "null"], "format": "email", "maxLength": 254 }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "A3.8": { "const": "Y" } } },
+            "then": { "required": ["A3.9"] }
+          },
+          {
+            "if": { "properties": { "A3.10": { "const": "Y" } } },
+            "then": { "required": ["A3.11", "A3.12"] }
+          },
+          {
+            "if": { "properties": { "A3.13": { "const": "Y" } } },
+            "then": { "required": ["A3.14", "A3.15"] }
+          }
+        ]
+      }
+    },
+    "A4": {
+      "table_name": "Collateral Detail Data",
+      "file_prefix": "A4",
+      "field_metadata": [
+        { "field_id": "A4.1", "name": "As of date", "sql_type": "Date", "format": "YYYY-MM-DD", "required": "Always", "pk": true, "fk": null, "description": "Data extraction date." },
+        { "field_id": "A4.2", "name": "Records entity identifier", "sql_type": "Varchar(50)", "format": "LEI (20 alphanumeric)", "required": "Always", "pk": true, "fk": "CO.2", "description": "LEI of the records entity." },
+        { "field_id": "A4.3", "name": "Collateral posted / collateral received flag", "sql_type": "Char(1)", "format": "P or R", "required": "Always", "pk": true, "fk": null, "description": "'P' = Posted by records entity; 'R' = Received from counterparty." },
+        { "field_id": "A4.4", "name": "Counterparty identifier", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Always", "pk": true, "fk": "CP.2", "description": "Counterparty associated with collateral transfer." },
+        { "field_id": "A4.5", "name": "Netting agreement identifier", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Always", "pk": true, "fk": "A3.3", "description": "Governing netting/CSA agreement ID." },
+        { "field_id": "A4.6", "name": "Unique collateral item identifier", "sql_type": "Varchar(100)", "format": "Alphanumeric", "required": "Always", "pk": true, "fk": null, "description": "Unique internal ID for the collateral holding/lot." },
+        { "field_id": "A4.7", "name": "Original face amount of collateral item in local currency", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Par/face value or cash amount in local currency." },
+        { "field_id": "A4.8", "name": "Local currency of collateral item", "sql_type": "Char(3)", "format": "ISO 4217", "required": "Always", "pk": false, "fk": null, "description": "3-letter currency code of the collateral asset." },
+        { "field_id": "A4.9", "name": "Market value of collateral item in local currency", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Pre-haircut market value in A4.8 currency." },
+        { "field_id": "A4.10", "name": "Market value of collateral item in U.S. dollars", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Pre-haircut USD market value (sums to A2.9 or A2.10)." },
+        { "field_id": "A4.11", "name": "Valuation haircut", "sql_type": "Num(10,5)", "format": "Decimal percentage", "required": "Always", "pk": false, "fk": null, "description": "Haircut percentage applied under CSA." },
+        { "field_id": "A4.12", "name": "Net market value of collateral item in U.S. dollars", "sql_type": "Num(25,5)", "format": "Decimal", "required": "Always", "pk": false, "fk": null, "description": "Post-haircut USD value (sums to A2.13 or A2.14)." },
+        { "field_id": "A4.13", "name": "Description of collateral item", "sql_type": "Varchar(200)", "format": "Text", "required": "Always", "pk": false, "fk": null, "description": "Asset description (e.g., US Treasury Note 4.25% 2034, USD Cash)." },
+        { "field_id": "A4.14", "name": "Asset classification", "sql_type": "Varchar(50)", "format": "Enum/Text", "required": "Always", "pk": false, "fk": null, "description": "Collateral category (Cash, Sovereign Debt, Corporate Debt, Equity, Agency MBS)." },
+        { "field_id": "A4.15", "name": "Collateral or security identifier", "sql_type": "Varchar(50)", "format": "ISIN / CUSIP / SEDOL", "required": "Conditional", "pk": false, "fk": null, "description": "Standard security ID for non-cash collateral." },
+        { "field_id": "A4.16", "name": "Collateral or security identifier type", "sql_type": "Varchar(20)", "format": "Enum", "required": "Conditional", "pk": false, "fk": null, "description": "Identifier scheme (ISIN, CUSIP, SEDOL, INTERNAL)." },
+        { "field_id": "A4.17", "name": "Collateral location", "sql_type": "Varchar(100)", "format": "Text/Code", "required": "Always", "pk": false, "fk": null, "description": "Jurisdiction or depository where asset is held." },
+        { "field_id": "A4.18", "name": "Collateral segregation status", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Whether collateral is held in a segregated account." },
+        { "field_id": "A4.19", "name": "Safekeeping agent identifier", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Conditional", "pk": false, "fk": "SA.1", "description": "Custodian or tri-party agent identifier." }
+      ],
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://fdic.gov/schemas/12-cfr-part-371/appendix-b/table-a4.json",
+        "title": "FDIC 12 CFR Part 371 Appendix B - Table A-4 (Collateral Detail Data)",
+        "type": "object",
+        "required": ["A4.1", "A4.2", "A4.3", "A4.4", "A4.5", "A4.6", "A4.7", "A4.8", "A4.9", "A4.10", "A4.11", "A4.12", "A4.13", "A4.14", "A4.17", "A4.18"],
+        "properties": {
+          "A4.1": { "type": "string", "format": "date" },
+          "A4.2": { "type": "string", "pattern": "^[A-Z0-9]{20}$" },
+          "A4.3": { "type": "string", "enum": ["P", "R"] },
+          "A4.4": { "type": "string", "maxLength": 50 },
+          "A4.5": { "type": "string", "maxLength": 50 },
+          "A4.6": { "type": "string", "maxLength": 100 },
+          "A4.7": { "type": "number" },
+          "A4.8": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "A4.9": { "type": "number" },
+          "A4.10": { "type": "number" },
+          "A4.11": { "type": "number", "minimum": 0, "maximum": 100 },
+          "A4.12": { "type": "number" },
+          "A4.13": { "type": "string", "maxLength": 200 },
+          "A4.14": { "type": "string", "maxLength": 50 },
+          "A4.15": { "type": ["string", "null"], "maxLength": 50 },
+          "A4.16": { "type": ["string", "null"], "enum": ["ISIN", "CUSIP", "SEDOL", "INTERNAL", null] },
+          "A4.17": { "type": "string", "maxLength": 100 },
+          "A4.18": { "type": "string", "enum": ["Y", "N"] },
+          "A4.19": { "type": ["string", "null"], "maxLength": 50 }
+        }
+      }
+    },
+    "CO": {
+      "table_name": "Corporate Organization Master",
+      "file_prefix": "CO",
+      "field_metadata": [
+        { "field_id": "CO.1", "name": "As of date", "sql_type": "Date", "format": "YYYY-MM-DD", "required": "Always", "pk": true, "fk": null, "description": "Data extraction date." },
+        { "field_id": "CO.2", "name": "Entity identifier", "sql_type": "Varchar(50)", "format": "LEI (20 alphanumeric)", "required": "Always", "pk": true, "fk": null, "description": "Legal Entity Identifier of the records entity or affiliate." },
+        { "field_id": "CO.3", "name": "Has LEI", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Indicates whether CO.2 is a valid GLEIF LEI." },
+        { "field_id": "CO.4", "name": "ID scheme", "sql_type": "Varchar(50)", "format": "Text", "required": "Conditional (CO.3='N')", "pk": false, "fk": null, "description": "Identifier scheme if no LEI exists (e.g., RSSD, EIN, INTERNAL)." },
+        { "field_id": "CO.5", "name": "Legal name", "sql_type": "Varchar(200)", "format": "Text", "required": "Always", "pk": false, "fk": null, "description": "Official registered legal name of the entity." },
+        { "field_id": "CO.6", "name": "Domicile", "sql_type": "Char(2)", "format": "ISO 3166-1 alpha-2", "required": "Always", "pk": false, "fk": null, "description": "Country code of incorporation/domicile." },
+        { "field_id": "CO.7", "name": "Entity type", "sql_type": "Varchar(50)", "format": "Enum/Text", "required": "Always", "pk": false, "fk": null, "description": "Legal/regulatory entity classification (e.g., Insured Depository Institution, BHC, Subsidiary)." },
+        { "field_id": "CO.8", "name": "Immediate parent identifier", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Conditional", "pk": false, "fk": "CO.2", "description": "Identifier of immediate parent company." },
+        { "field_id": "CO.9", "name": "Has LEI (immediate parent)", "sql_type": "Char(1)", "format": "Y/N", "required": "Conditional", "pk": false, "fk": null, "description": "Whether CO.8 is a GLEIF LEI." },
+        { "field_id": "CO.10", "name": "ID scheme (immediate parent)", "sql_type": "Varchar(50)", "format": "Text", "required": "Conditional (CO.9='N')", "pk": false, "fk": null, "description": "Identifier scheme for immediate parent." },
+        { "field_id": "CO.11", "name": "Ultimate parent identifier", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Always", "pk": false, "fk": "CO.2", "description": "Identifier of top-tier holding company." },
+        { "field_id": "CO.12", "name": "Has LEI (ultimate parent)", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Whether CO.11 is a GLEIF LEI." },
+        { "field_id": "CO.13", "name": "ID scheme (ultimate parent)", "sql_type": "Varchar(50)", "format": "Text", "required": "Conditional (CO.12='N')", "pk": false, "fk": null, "description": "Identifier scheme for ultimate parent." },
+        { "field_id": "CO.14", "name": "Percentage ownership by immediate parent", "sql_type": "Num(6,3)", "format": "Decimal (0-100)", "required": "Conditional", "pk": false, "fk": null, "description": "Direct equity ownership percentage held by CO.8." }
+      ],
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://fdic.gov/schemas/12-cfr-part-371/appendix-b/table-co.json",
+        "title": "FDIC 12 CFR Part 371 Appendix B - Corporate Organization Master (CO)",
+        "type": "object",
+        "required": ["CO.1", "CO.2", "CO.3", "CO.5", "CO.6", "CO.7", "CO.11", "CO.12"],
+        "properties": {
+          "CO.1": { "type": "string", "format": "date" },
+          "CO.2": { "type": "string", "maxLength": 50 },
+          "CO.3": { "type": "string", "enum": ["Y", "N"] },
+          "CO.4": { "type": ["string", "null"], "maxLength": 50 },
+          "CO.5": { "type": "string", "maxLength": 200 },
+          "CO.6": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "CO.7": { "type": "string", "maxLength": 50 },
+          "CO.8": { "type": ["string", "null"], "maxLength": 50 },
+          "CO.9": { "type": ["string", "null"], "enum": ["Y", "N", null] },
+          "CO.10": { "type": ["string", "null"], "maxLength": 50 },
+          "CO.11": { "type": "string", "maxLength": 50 },
+          "CO.12": { "type": "string", "enum": ["Y", "N"] },
+          "CO.13": { "type": ["string", "null"], "maxLength": 50 },
+          "CO.14": { "type": ["number", "null"], "minimum": 0, "maximum": 100 }
+        },
+        "allOf": [
+          { "if": { "properties": { "CO.3": { "const": "N" } } }, "then": { "required": ["CO.4"] } },
+          { "if": { "properties": { "CO.12": { "const": "N" } } }, "then": { "required": ["CO.13"] } }
+        ]
+      }
+    },
+    "CP": {
+      "table_name": "Counterparty Master",
+      "file_prefix": "CP",
+      "field_metadata": [
+        { "field_id": "CP.1", "name": "As of date", "sql_type": "Date", "format": "YYYY-MM-DD", "required": "Always", "pk": true, "fk": null, "description": "Data extraction date." },
+        { "field_id": "CP.2", "name": "Counterparty identifier", "sql_type": "Varchar(50)", "format": "LEI or internal ID", "required": "Always", "pk": true, "fk": null, "description": "Unique counterparty identifier referenced by A1.4, A2.3, A3.6, A4.4." },
+        { "field_id": "CP.3", "name": "Has LEI", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Indicates whether CP.2 is a valid GLEIF LEI." },
+        { "field_id": "CP.3.1", "name": "ID scheme", "sql_type": "Varchar(50)", "format": "Text", "required": "Conditional (CP.3='N')", "pk": false, "fk": null, "description": "Identifier scheme if CP.3='N'." },
+        { "field_id": "CP.4", "name": "Counterparty legal name", "sql_type": "Varchar(200)", "format": "Text", "required": "Always", "pk": false, "fk": null, "description": "Official legal name of the counterparty." },
+        { "field_id": "CP.5", "name": "Counterparty domicile", "sql_type": "Char(2)", "format": "ISO 3166-1 alpha-2", "required": "Always", "pk": false, "fk": null, "description": "Country code of counterparty domicile." },
+        { "field_id": "CP.6", "name": "Counterparty jurisdiction", "sql_type": "Varchar(50)", "format": "ISO 3166-2 / Country", "required": "Always", "pk": false, "fk": null, "description": "Jurisdiction of organization/incorporation." },
+        { "field_id": "CP.7", "name": "Immediate parent identifier", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Conditional", "pk": false, "fk": null, "description": "Counterparty immediate parent ID." },
+        { "field_id": "CP.8", "name": "Has LEI (immediate parent)", "sql_type": "Char(1)", "format": "Y/N", "required": "Conditional", "pk": false, "fk": null, "description": "Whether CP.7 is an LEI." },
+        { "field_id": "CP.8.1", "name": "ID scheme (immediate parent)", "sql_type": "Varchar(50)", "format": "Text", "required": "Conditional (CP.8='N')", "pk": false, "fk": null, "description": "Identifier scheme for immediate parent." },
+        { "field_id": "CP.9", "name": "Immediate parent legal name", "sql_type": "Varchar(200)", "format": "Text", "required": "Conditional", "pk": false, "fk": null, "description": "Legal name of counterparty's immediate parent." },
+        { "field_id": "CP.10", "name": "Ultimate parent identifier", "sql_type": "Varchar(50)", "format": "LEI or ID", "required": "Conditional", "pk": false, "fk": null, "description": "Counterparty ultimate parent ID." },
+        { "field_id": "CP.11", "name": "Has LEI (ultimate parent)", "sql_type": "Char(1)", "format": "Y/N", "required": "Conditional", "pk": false, "fk": null, "description": "Whether CP.10 is an LEI." },
+        { "field_id": "CP.11.1", "name": "ID scheme (ultimate parent)", "sql_type": "Varchar(50)", "format": "Text", "required": "Conditional (CP.11='N')", "pk": false, "fk": null, "description": "Identifier scheme for ultimate parent." },
+        { "field_id": "CP.12", "name": "Ultimate parent legal name", "sql_type": "Varchar(200)", "format": "Text", "required": "Conditional", "pk": false, "fk": null, "description": "Legal name of counterparty's ultimate parent." },
+        { "field_id": "CP.13", "name": "Affiliate flag", "sql_type": "Char(1)", "format": "Y/N", "required": "Always", "pk": false, "fk": null, "description": "Whether counterparty is an affiliate of the records entity." }
+      ],
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://fdic.gov/schemas/12-cfr-part-371/appendix-b/table-cp.json",
+        "title": "FDIC 12 CFR Part 371 Appendix B - Counterparty Master (CP)",
+        "type": "object",
+        "required": ["CP.1", "CP.2", "CP.3", "CP.4", "CP.5", "CP.6", "CP.13"],
+        "properties": {
+          "CP.1": { "type": "string", "format": "date" },
+          "CP.2": { "type": "string", "maxLength": 50 },
+          "CP.3": { "type": "string", "enum": ["Y", "N"] },
+          "CP.3.1": { "type": ["string", "null"], "maxLength": 50 },
+          "CP.4": { "type": "string", "maxLength": 200 },
+          "CP.5": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "CP.6": { "type": "string", "maxLength": 50 },
+          "CP.7": { "type": ["string", "null"], "maxLength": 50 },
+          "CP.8": { "type": ["string", "null"], "enum": ["Y", "N", null] },
+          "CP.8.1": { "type": ["string", "null"], "maxLength": 50 },
+          "CP.9": { "type": ["string", "null"], "maxLength": 200 },
+          "CP.10": { "type": ["string", "null"], "maxLength": 50 },
+          "CP.11": { "type": ["string", "null"], "enum": ["Y", "N", null] },
+          "CP.11.1": { "type": ["string", "null"], "maxLength": 50 },
+          "CP.12": { "type": ["string", "null"], "maxLength": 200 },
+          "CP.13": { "type": "string", "enum": ["Y", "N"] }
+        },
+        "allOf": [
+          { "if": { "properties": { "CP.3": { "const": "N" } } }, "then": { "required": ["CP.3.1"] } }
+        ]
+      }
+    },
+    "BL": {
+      "table_name": "Booking Location Master",
+      "file_prefix": "BL",
+      "field_metadata": [
+        { "field_id": "BL.1", "name": "Internal booking location identifier", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Always", "pk": true, "fk": null, "description": "Unique booking location ID referenced by A1.5." },
+        { "field_id": "BL.2", "name": "Booking location name", "sql_type": "Varchar(200)", "format": "Text", "required": "Always", "pk": false, "fk": null, "description": "Descriptive name of desk, branch, or ledger unit." },
+        { "field_id": "BL.3", "name": "Booking location country", "sql_type": "Char(2)", "format": "ISO 3166-1 alpha-2", "required": "Always", "pk": false, "fk": null, "description": "Country where the booking location operates." },
+        { "field_id": "BL.4", "name": "Booking location city / jurisdiction", "sql_type": "Varchar(100)", "format": "Text", "required": "Always", "pk": false, "fk": null, "description": "City or sub-national jurisdiction." }
+      ],
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://fdic.gov/schemas/12-cfr-part-371/appendix-b/table-bl.json",
+        "title": "FDIC 12 CFR Part 371 Appendix B - Booking Location Master (BL)",
+        "type": "object",
+        "required": ["BL.1", "BL.2", "BL.3", "BL.4"],
+        "properties": {
+          "BL.1": { "type": "string", "maxLength": 50 },
+          "BL.2": { "type": "string", "maxLength": 200 },
+          "BL.3": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "BL.4": { "type": "string", "maxLength": 100 }
+        }
+      }
+    },
+    "SA": {
+      "table_name": "Safekeeping Agent Master",
+      "file_prefix": "SA",
+      "field_metadata": [
+        { "field_id": "SA.1", "name": "Safekeeping agent identifier", "sql_type": "Varchar(50)", "format": "Alphanumeric", "required": "Always", "pk": true, "fk": null, "description": "Unique custodian ID referenced by A2.15, A2.16, A4.19." },
+        { "field_id": "SA.2", "name": "Safekeeping agent legal name", "sql_type": "Varchar(200)", "format": "Text", "required": "Always", "pk": false, "fk": null, "description": "Official legal name of custodian or tri-party agent." },
+        { "field_id": "SA.3", "name": "Safekeeping agent LEI", "sql_type": "Varchar(50)", "format": "LEI (20 alphanumeric)", "required": "Conditional", "pk": false, "fk": null, "description": "GLEIF LEI of the safekeeping agent if available." },
+        { "field_id": "SA.4", "name": "Safekeeping agent domicile", "sql_type": "Char(2)", "format": "ISO 3166-1 alpha-2", "required": "Always", "pk": false, "fk": null, "description": "Country code of the custodian." }
+      ],
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://fdic.gov/schemas/12-cfr-part-371/appendix-b/table-sa.json",
+        "title": "FDIC 12 CFR Part 371 Appendix B - Safekeeping Agent Master (SA)",
+        "type": "object",
+        "required": ["SA.1", "SA.2", "SA.4"],
+        "properties": {
+          "SA.1": { "type": "string", "maxLength": 50 },
+          "SA.2": { "type": "string", "maxLength": 200 },
+          "SA.3": { "type": ["string", "null"], "pattern": "^[A-Z0-9]{20}$" },
+          "SA.4": { "type": "string", "pattern": "^[A-Z]{2}$" }
+        }
+      }
+    }
+  }
+}

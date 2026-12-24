@@ -1,0 +1,4 @@
+# For scripts/embed.py, scripts/mcp_server.py and the tests. Everything else uses the standard library only.
+fastembed==0.10.0
+mcp==2.4.1
+pytest==9.2.0

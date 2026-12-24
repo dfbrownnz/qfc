@@ -1,0 +1,34 @@
+{
+  "about": "Other names for the same columns, in the style of a different vendor. Written after the matcher was tuned, to see how it copes with names it was not built around. Do not tune the matcher to this file.",
+  "columns": {
+    "TRDX_POSN": {
+      "BUS_DT": "CobDate", "LE_CD": "OwnEntityCode", "TRD_REF": "DealId", "CPTY_NO": "CounterpartyRef", "BK_LOC": "BookingBranch",
+      "PROD_CD": "InstrumentType", "PROD_DESC": "InstrumentDescription", "UPI_CD": "UniqueProductId", "TRD_DT": "DealDate",
+      "MAT_DT": "ExpiryDate", "NXT_PMT_DT": "NextCashflowDate", "MTM_USD": "PresentValueUsd", "MTM_LCL": "PresentValueFunctional",
+      "FUNC_CCY": "BaseCurrency", "NOTL_AMT": "NominalAmount", "NOTL_CCY": "NominalCurrency", "NOTL_USD": "NominalAmountUsd",
+      "FV_LVL": "FairValueHierarchy", "MSTR_AGR_ID": "NettingAgreementRef", "GUAR_FLG": "GuaranteeYn", "TRADER_ID": "DealerCode",
+      "STRAT_CD": "Strategy", "SETL_DT": "SettleDate", "STAT_CD": "Status", "LAST_UPD_TS": "ModifiedAt",
+      "USER_DEF_1": "Custom01", "USER_DEF_2": "Custom02", "USER_DEF_3": "Custom03"
+    },
+    "CLM_AGRMT": {
+      "SNAP_DT": "ReportDate", "ENTITY_LEI": "PrincipalLei", "AGRMT_ID": "ContractNumber", "AGRMT_NM": "ContractTitle",
+      "EXEC_DT": "SignedDate", "CP_ID": "CounterpartyId", "PARENT_AGRMT_ID": "MasterContractNumber", "GOV_LAW": "GoverningLaw",
+      "XDFLT_IND": "CrossDefaultYn", "XDFLT_ENTITIES": "CrossDefaultParties", "GUAR_IND": "GuaranteedYn",
+      "CONTACT_NM": "NoticeContact", "CONTACT_ADDR": "NoticeAddress", "CONTACT_PH": "NoticeTelephone", "CONTACT_EMAIL": "NoticeEmail",
+      "AGRMT_TYPE_CD": "ContractType", "NEGOTIATOR_ID": "LawyerId", "REVIEW_DT": "NextReviewDate"
+    },
+    "CLM_COLL_ITEM": {
+      "SNAP_DT": "PositionDate", "ENTITY_LEI": "PrincipalLei", "DIRECTION": "GivenOrTaken", "CP_ID": "CounterpartyId",
+      "AGRMT_ID": "CsaNumber", "COLL_ITEM_ID": "AssetHoldingId", "FACE_AMT": "NominalValue", "CCY": "AssetCurrency",
+      "MKT_VAL": "MarketValueLocal", "MKT_VAL_USD": "MarketValueBase", "HAIRCUT_PCT": "ValuationPercentage", "SEC_DESC": "AssetDescription",
+      "ASSET_CLS": "AssetCategory", "SEC_ID": "SecurityCode", "ATTR_1": "Misc1", "HELD_AT": "DepositoryName", "SEG_IND": "SegregatedYn",
+      "CUST_ID": "CustodianCode", "PRICE_SRC": "PricingVendor"
+    },
+    "RDM_CPTY": {
+      "EFF_DT": "AsOfDate", "CPTY_NO": "ClientNumber", "LEI_CD": "LegalEntityIdentifier", "ID_SCHM": "IdentifierType", "LGL_NM": "RegisteredName",
+      "DOM_CTRY": "CountryOfIncorporation", "JURIS": "LegalJurisdiction", "PRNT_CPTY_NO": "ParentClientNumber", "PRNT_NM": "ParentName",
+      "ULT_PRNT_NO": "TopParentClientNumber", "ULT_PRNT_NM": "TopParentName", "AFFIL_FLG": "IntragroupYn", "SHORT_NM": "DisplayName",
+      "KYC_STAT": "KycStatus", "TAX_ID": "TaxNumber", "RISK_CTRY": "CountryOfRisk"
+    }
+  }
+}

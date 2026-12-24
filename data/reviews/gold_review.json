@@ -1,0 +1,216 @@
+{
+  "about": "Review of data/legacy_bank/gold_mappings.json. Written by the review app (api/review.js).",
+  "columns": {
+    "TRDX_POSN.MTM_LCL": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A1.22:direct",
+      "answered_at": "2026-12-24T13:39:27.490Z"
+    },
+    "TRDX_POSN.GUAR_FLG": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "It is not a field used to populate data but it does tell us to expect additional data. | Confirmed correct by the reviewer in chat, 2026-12-24. Earlier answer: unsure.",
+      "shown": "A1.15:direct",
+      "answered_at": "2026-12-24T15:31:17.477Z"
+    },
+    "TRDX_POSN.SETL_DT": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "see the description for the QFC field settlement date. SETL_DT is an abbreviation of settlement date. I expect AI to solve this abbreviation. | Confirmed correct by the reviewer in chat, 2026-12-24. Earlier answer: no.",
+      "shown": "A1.11:derived",
+      "answered_at": "2026-12-24T15:34:24.782Z"
+    },
+    "TRDX_TRADER.POSITION_IDENTIFIER": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "",
+      "answered_at": "2026-12-24T13:43:42.578Z"
+    },
+    "TRDX_TRADER.EMAIL_ADDR": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "",
+      "answered_at": "2026-12-24T13:44:15.972Z"
+    },
+    "CLM_AGRMT.XDFLT_IND": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "Confirmed correct by the reviewer in chat, 2026-12-24.",
+      "shown": "A3.8:direct",
+      "answered_at": "2026-12-24T15:30:13.632Z"
+    },
+    "CLM_AGRMT.XDFLT_ENTITIES": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "Confirmed correct by the reviewer in chat, 2026-12-24.",
+      "shown": "A3.9:direct",
+      "answered_at": "2026-12-24T15:30:13.770Z"
+    },
+    "TRDX_POSN.PROD_CD": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A1.7:code_lookup, A1.7.2:code_lookup",
+      "answered_at": "2026-12-24T15:18:04.918Z"
+    },
+    "TRDX_POSN.USER_DEF_1": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "this looks like a deal id for a certain product. | Confirmed correct by the reviewer in chat, 2026-12-24. Earlier answer: unsure.",
+      "shown": "A1.17:direct",
+      "answered_at": "2026-12-24T15:31:17.493Z"
+    },
+    "TRDX_POSN.USER_DEF_2": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A1.15.1:direct",
+      "answered_at": "2026-12-24T15:19:29.548Z"
+    },
+    "TRDX_POSN.USER_DEF_3": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "",
+      "answered_at": "2026-12-24T15:19:43.098Z"
+    },
+    "CLM_AGRMT.GUAR_IND": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A3.10:direct",
+      "answered_at": "2026-12-24T15:21:09.262Z"
+    },
+    "CLM_AGRMT.REVIEW_DT": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "",
+      "answered_at": "2026-12-24T15:21:26.417Z"
+    },
+    "CLM_COLL_ITEM.DIRECTION": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A4.3:code_lookup",
+      "answered_at": "2026-12-24T15:21:48.648Z"
+    },
+    "CLM_COLL_ITEM.ATTR_1": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A4.16:direct",
+      "answered_at": "2026-12-24T15:22:24.440Z"
+    },
+    "CLM_COLL_ITEM.HELD_AT": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A4.17:direct",
+      "answered_at": "2026-12-24T15:22:31.899Z"
+    },
+    "CLM_COLL_ITEM.SEG_IND": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A4.18:direct",
+      "answered_at": "2026-12-24T15:22:42.119Z"
+    },
+    "CLM_COLL_ITEM.CUST_ID": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A4.19:direct",
+      "answered_at": "2026-12-24T15:23:13.040Z"
+    },
+    "CLM_NET_SUMM.COLL_PLDG_USD": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A2.9:direct",
+      "answered_at": "2026-12-24T15:24:39.163Z"
+    },
+    "CLM_NET_SUMM.COLL_RCVD_USD": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A2.10:direct",
+      "answered_at": "2026-12-24T15:24:41.213Z"
+    },
+    "CLM_NET_SUMM.COLL_PLDG_REHYP_USD": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A2.11:direct",
+      "answered_at": "2026-12-24T15:24:43.210Z"
+    },
+    "CLM_NET_SUMM.COLL_RCVD_REHYP_USD": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A2.12:direct",
+      "answered_at": "2026-12-24T15:24:45.253Z"
+    },
+    "CLM_NET_SUMM.COLL_PLDG_NET_USD": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A2.13:direct",
+      "answered_at": "2026-12-24T15:24:47.547Z"
+    },
+    "CLM_NET_SUMM.COLL_RCVD_NET_USD": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A2.14:direct",
+      "answered_at": "2026-12-24T15:24:49.337Z"
+    },
+    "CLM_NET_SUMM.THRESHOLD_AMT": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "",
+      "answered_at": "2026-12-24T15:24:52.070Z"
+    },
+    "CLM_NET_SUMM.MARGIN_CALL_AMT": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "",
+      "answered_at": "2026-12-24T15:24:54.308Z"
+    },
+    "RDM_CPTY.LEI_CD": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "CP.2:derived, CP.3:derived",
+      "answered_at": "2026-12-24T15:24:59.738Z"
+    },
+    "RDM_CPTY.RISK_CTRY": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "",
+      "answered_at": "2026-12-24T15:25:02.809Z"
+    },
+    "RDM_LGL_ENT.LE_CD": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "",
+      "answered_at": "2026-12-24T15:25:08.734Z"
+    },
+    "TRDX_POSN.LE_CD": {
+      "answer": "yes",
+      "correction": null,
+      "comment": "",
+      "shown": "A1.2:code_lookup",
+      "answered_at": "2026-12-24T15:25:16.557Z"
+    }
+  },
+  "gaps": {}
+}

@@ -1,0 +1,47 @@
+{
+  "about": "A third set of names, for tuning the matcher. Tune to this file, never to renamed_columns.json, which is kept back to check the result.",
+  "columns": {
+    "TRDX_POSN": {
+      "BUS_DT": "valuation_day", "LE_CD": "house_company", "TRD_REF": "ticket_number", "CPTY_NO": "customer_number", "BK_LOC": "desk_office",
+      "PROD_CD": "product_family", "PROD_DESC": "product_long_name", "UPI_CD": "standard_product_token", "TRD_DT": "dealt_on",
+      "MAT_DT": "end_date", "NXT_PMT_DT": "upcoming_payment_day", "MTM_USD": "fair_worth_usd", "MTM_LCL": "fair_worth_reporting_ccy",
+      "FUNC_CCY": "reporting_ccy", "NOTL_AMT": "contract_size", "NOTL_CCY": "contract_size_ccy", "NOTL_USD": "contract_size_usd",
+      "FV_LVL": "gaap_level", "MSTR_AGR_ID": "umbrella_agreement", "GUAR_FLG": "has_guarantor", "TRADER_ID": "salesperson",
+      "STRAT_CD": "book_strategy", "SETL_DT": "delivery_day", "STAT_CD": "lifecycle_state", "LAST_UPD_TS": "touched_at",
+      "USER_DEF_1": "spare_1", "USER_DEF_2": "spare_2", "USER_DEF_3": "spare_3"
+    },
+    "CLM_AGRMT": {
+      "SNAP_DT": "extract_day", "ENTITY_LEI": "our_company_lei", "AGRMT_ID": "agreement_key", "AGRMT_NM": "document_title",
+      "EXEC_DT": "agreement_signature_day", "CP_ID": "customer_key", "PARENT_AGRMT_ID": "parent_document_key", "GOV_LAW": "applicable_law",
+      "XDFLT_IND": "has_cross_default", "XDFLT_ENTITIES": "cross_default_companies", "GUAR_IND": "has_credit_support",
+      "CONTACT_NM": "contact_person", "CONTACT_ADDR": "postal_address", "CONTACT_PH": "phone_no", "CONTACT_EMAIL": "email",
+      "AGRMT_TYPE_CD": "document_kind", "NEGOTIATOR_ID": "handled_by", "REVIEW_DT": "renewal_check_day"
+    },
+    "CLM_COLL_ITEM": {
+      "SNAP_DT": "extract_day", "ENTITY_LEI": "our_company_lei", "DIRECTION": "in_or_out", "CP_ID": "customer_key",
+      "AGRMT_ID": "agreement_key", "COLL_ITEM_ID": "lot_number", "FACE_AMT": "par_amount", "CCY": "lot_ccy",
+      "MKT_VAL": "worth_local", "MKT_VAL_USD": "worth_usd", "HAIRCUT_PCT": "discount_pct", "SEC_DESC": "lot_description",
+      "ASSET_CLS": "asset_kind", "SEC_ID": "instrument_number", "ATTR_1": "spare_1", "HELD_AT": "storage_place", "SEG_IND": "ring_fenced",
+      "CUST_ID": "custodian_bank", "PRICE_SRC": "quote_vendor"
+    },
+    "CLM_NET_SUMM": {
+      "SNAP_DT": "extract_day", "ENTITY_LEI": "our_company_lei", "CP_ID": "customer_key", "AGRMT_ID": "agreement_key",
+      "NET_MTM_USD": "total_exposure_usd", "POS_MTM_USD": "gains_usd", "NEG_MTM_USD": "losses_usd", "COLL_PLDG_USD": "collateral_given_usd",
+      "COLL_RCVD_USD": "collateral_taken_usd", "COLL_PLDG_REHYP_USD": "collateral_given_reusable_usd",
+      "COLL_RCVD_REHYP_USD": "collateral_taken_reusable_usd", "COLL_PLDG_NET_USD": "collateral_given_after_haircut_usd",
+      "COLL_RCVD_NET_USD": "collateral_taken_after_haircut_usd", "THRESHOLD_AMT": "unsecured_limit", "MARGIN_CALL_AMT": "margin_due"
+    },
+    "RDM_CPTY": {
+      "EFF_DT": "extract_day", "CPTY_NO": "customer_number", "LEI_CD": "customer_lei", "ID_SCHM": "id_standard", "LGL_NM": "official_name",
+      "DOM_CTRY": "home_country", "JURIS": "incorporated_under", "PRNT_CPTY_NO": "owner_number", "PRNT_NM": "owner_name",
+      "ULT_PRNT_NO": "group_head_number", "ULT_PRNT_NM": "group_head_name", "AFFIL_FLG": "related_party", "SHORT_NM": "nickname",
+      "KYC_STAT": "onboarding_state", "TAX_ID": "fiscal_number", "RISK_CTRY": "exposure_country"
+    },
+    "RDM_LGL_ENT": {
+      "EFF_DT": "extract_day", "LE_CD": "company_short_code", "LEI": "company_lei", "LE_NM": "company_name", "CTRY_CD": "home_country",
+      "ENT_TYP": "company_kind", "PRNT_LEI": "owner_lei", "ULT_PRNT_LEI": "group_head_lei", "OWN_PCT": "stake_pct", "REG_CD": "supervisor",
+      "UPD_TS": "touched_at"
+    },
+    "RDM_BOOK_LOC": { "LOC_CD": "office_code", "LOC_NM": "office_name", "CTRY": "office_country", "CITY": "town", "TZ_CD": "clock_zone" }
+  }
+}

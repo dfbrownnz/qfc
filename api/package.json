@@ -1,0 +1,18 @@
+{
+  "name": "qfc-legacy-bank-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API to read and edit rows in the synthetic legacy bank SQLite database.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "reset": "python ../scripts/make_legacy_bank.py",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
